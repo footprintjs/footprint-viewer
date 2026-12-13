@@ -16,17 +16,13 @@ export function project(source) {
     'wrong source package or version');
   const peers = source.peerDependencies;
   const dev = source.devDependencies;
-  assert.equal(peers.agentfootprint, '^9.48.0', 'agent peer baseline');
+  assert.equal(peers.agentfootprint, '^9.48.0 || 21.0.0-rc.0', 'agent peer baseline');
   assert.equal(dev.agentfootprint, '^9.50.0', 'agent dev baseline');
   assert.equal(peers['agentfootprint-lens'], '>=0.40.0 <1.0.0', 'Lens peer baseline');
   assert.equal(dev['agentfootprint-lens'], '^0.42.0', 'Lens dev baseline');
   return {
     ...source,
     private: true,
-    peerDependencies: {
-      ...peers,
-      agentfootprint: peers.agentfootprint + ' || ' + candidates.agentfootprint,
-    },
     devDependencies: { ...dev, ...candidates },
   };
 }

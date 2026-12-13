@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Allow the exact AgentFootprint 21.0.0-rc.0 peer alongside the existing 9.x range. The paired replay checks require a compatible Lens build and Explainable UI 4.0.0-rc.1.
+
 ## 0.1.0
 
 The first release — the one front door for viewing a recorded agent run.

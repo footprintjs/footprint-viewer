@@ -1,6 +1,6 @@
 # Replay the paired candidates
 
-The normal development install stays on the prior Viewer cohort. This additional profile targets a private packed Lens with the agent 21 and renderer 4 candidates.
+The normal development install stays on its prior versions. This additional profile targets a private packed Lens with the agent 21 and renderer 4 candidates.
 
 1. In the unchanged checkout run `node --test scripts/paired-rc/profile.test.mjs`. Save `node scripts/paired-rc/profile.mjs` output in a separate disposable worktree of the same commit as its package manifest. Never redirect to the input manifest.
 2. Put the independently measured, privately packed Lens at `agentfootprint-lens-0.95.2.tgz` in that disposable worktree. The public version alone cannot substitute for this file. Generate a strict lock, inspect the exact versions and registry archive integrity values, then run `npm ci --strict-peer-deps`. Check the installed graph with the matching Lens paired-rc script. Run both Lens probes in the Viewer worktree, following that revision's instructions.
